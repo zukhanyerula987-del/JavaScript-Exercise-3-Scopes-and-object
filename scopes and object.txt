@@ -1,0 +1,66 @@
+// ✅ TODO: Create a global variable called globalCount
+let globalCount = 0; // Global variable accessible anywhere in the program
+
+// ✅ TODO: Create a function that demonstrates local scope
+function localScopeDemo() {
+  let localCount = 10; // Local variable (exists only inside this function)
+  console.log("Inside localScopeDemo → localCount:", localCount);
+  console.log("Inside localScopeDemo → globalCount:", globalCount);
+}
+
+// ✅ TODO: Create a function that tries to modify both variables
+function modifyCounts() {
+  globalCount += 5; // Modifying the global variable (allowed)
+  console.log("Modified globalCount:", globalCount);
+
+  // Trying to modify localCount will cause an error if uncommented,
+  // because localCount only exists inside localScopeDemo().
+  // localCount += 5; // ❌ ReferenceError: localCount is not defined
+}
+
+// ✅ TODO: Create a Student constructor function
+function Student(name, age, grade) {
+  this.name = name;
+  this.age = age;
+  this.grade = grade;
+  this.introduce = function () {
+    return `Hi, I'm ${this.name}, ${this.age} years old, and in grade ${this.grade}.`;
+  };
+}
+
+// ✅ TODO: Create several student instances
+const student1 = new Student("Alice", 15, "9th");
+const student2 = new Student("Brian", 16, "10th");
+const student3 = new Student("Chloe", 14, "8th");
+
+console.log(student1.introduce());
+console.log(student2.introduce());
+console.log(student3.introduce());
+
+// ✅ TODO: Create an object literal with nested properties
+const school = {
+  name: "Greenwood High",
+  location: "Cape Town",
+  principal: {
+    name: "Mr. Daniels",
+    experience: 12,
+  },
+  departments: {
+    science: {
+      head: "Mrs. Patel",
+      subjects: ["Physics", "Chemistry", "Biology"],
+    },
+    arts: {
+      head: "Mr. Smith",
+      subjects: ["Music", "Drama", "Painting"],
+    },
+  },
+};
+
+console.log("School name:", school.name);
+console.log("Science Department Head:", school.departments.science.head);
+console.log("Arts Subjects:", school.departments.arts.subjects.join(", "));
+
+// 🔍 Test the functions
+localScopeDemo();
+modifyCounts();
